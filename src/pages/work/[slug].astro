@@ -1,0 +1,90 @@
+---
+// One page per case study, generated at build time from src/content/caseStudies.
+// Like a Razor Page with a route parameter, except every page is prerendered to HTML.
+import { getCollection, render } from 'astro:content';
+import { Image } from 'astro:assets';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+export async function getStaticPaths() {
+  const studies = await getCollection('caseStudies', ({ data }) => import.meta.env.DEV || !data.draft);
+  const sorted = studies.sort((a, b) => a.data.order - b.data.order);
+  return sorted.map((study, i) => ({
+    params: { slug: study.id },
+    props: { study, next: sorted[(i + 1) % sorted.length] },
+  }));
+}
+
+const { study, next } = Astro.props;
+const { Content } = await render(study);
+const d = study.data;
+---
+
+<BaseLayout title={d.title} description={d.summary} ogType="article">
+  <article class="container">
+    <a class="back" href="/#work">← All work</a>
+    <header class="head">
+      <p class="eyebrow">{d.context}</p>
+      <h1>{d.title}</h1>
+      <p class="summary">{d.summary}</p>
+    </header>
+
+    <dl class="facts">
+      <div><dt>My role</dt><dd>{d.role}</dd></div>
+      <div>
+        <dt>Stack</dt>
+        <dd>
+          <ul class="tag-list">{d.stack.map((t) => <li class="tag">{t}</li>)}</ul>
+        </dd>
+      </div>
+      <div><dt>Outcome</dt><dd>{d.outcome}</dd></div>
+    </dl>
+
+    {d.image && <Image src={d.image} alt={d.imageAlt ?? ''} class="figure" widths={[640, 960, 1280]} sizes="(min-width: 48rem) 760px, 100vw" />}
+
+    <div class="prose">
+      <Content />
+    </div>
+
+    {
+      next.id !== study.id && (
+        <nav class="next" aria-label="Next case study">
+          <span>Next case study</span>
+          <a href={`/work/${next.id}/`}>{next.data.title} →</a>
+        </nav>
+      )
+    }
+  </article>
+</BaseLayout>
+
+<style>
+  article { max-width: 52rem; padding-block: var(--space-7) var(--space-8); }
+  .back { display: inline-block; font-size: var(--text-sm); font-weight: 600; text-decoration: none; margin-bottom: var(--space-6); }
+  h1 { font-size: var(--text-2xl); }
+  .summary { font-size: var(--text-lg); color: var(--color-text-muted); }
+  .facts {
+    display: grid;
+    gap: var(--space-5);
+    margin: var(--space-6) 0 var(--space-7);
+    padding: var(--space-6);
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+  }
+  @media (min-width: 48rem) { .facts { grid-template-columns: 1fr 1.4fr 1.6fr; } }
+  dt { font-size: var(--text-xs); font-weight: 650; text-transform: uppercase; letter-spacing: 0.1em; color: var(--color-text-muted); margin-bottom: var(--space-2); }
+  dd { margin: 0; font-size: var(--text-sm); }
+  .figure { border-radius: var(--radius-md); margin-bottom: var(--space-7); }
+  .prose :global(h2) { font-size: var(--text-xl); margin-top: var(--space-7); }
+  .prose :global(li) { margin-bottom: var(--space-2); }
+  .prose :global(strong) { font-weight: 650; }
+  .next {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-1);
+    margin-top: var(--space-8);
+    padding-top: var(--space-6);
+    border-top: 1px solid var(--color-border);
+  }
+  .next span { font-size: var(--text-xs); text-transform: uppercase; letter-spacing: 0.1em; color: var(--color-text-muted); font-weight: 650; }
+  .next a { font-size: var(--text-lg); font-weight: 650; text-decoration: none; }
+</style>

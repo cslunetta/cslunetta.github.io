@@ -1,0 +1,25 @@
+# Build validation for pull requests (#47): like an Azure DevOps build policy.
+name: CI
+
+on:
+  pull_request:
+    branches: [main, astro-rebuild]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v6
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - name: Type check
+        run: npx astro check
+      - name: Build
+        run: npm run build

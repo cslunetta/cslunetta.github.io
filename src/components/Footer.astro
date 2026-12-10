@@ -1,0 +1,30 @@
+---
+import { site } from '../data/site';
+// Computed when the site is built, so it never goes stale like the old "2021".
+const year = new Date().getFullYear();
+---
+
+<footer class="site-footer">
+  <div class="container inner">
+    <p>© {year} {site.name}</p>
+    <ul class="links">
+      <li><a href={site.github} rel="me">GitHub</a></li>
+      <li><a href={site.linkedin} rel="me">LinkedIn</a></li>
+      <li><a href={`mailto:${site.email}`}>Email</a></li>
+    </ul>
+  </div>
+</footer>
+
+<style>
+  .site-footer {
+    border-top: 1px solid var(--color-border);
+    padding-block: var(--space-6);
+    font-size: var(--text-sm);
+    color: var(--color-text-muted);
+  }
+  .inner { display: flex; flex-wrap: wrap; gap: var(--space-4); justify-content: space-between; align-items: center; }
+  p { margin: 0; }
+  .links { display: flex; gap: var(--space-5); list-style: none; padding: 0; margin: 0; }
+  a { color: var(--color-text-muted); }
+  a:hover { color: var(--color-accent); }
+</style>

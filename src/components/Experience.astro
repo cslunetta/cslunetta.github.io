@@ -1,0 +1,106 @@
+---
+import { getCollection, render } from 'astro:content';
+import { site } from '../data/site';
+
+const all = (await getCollection('experience')).sort((a, b) => a.data.order - b.data.order);
+const software = await Promise.all(
+  all.filter((e) => e.data.kind === 'software').map(async (e) => ({ entry: e, ...(await render(e)) })),
+);
+const earlier = all.filter((e) => e.data.kind === 'earlier');
+
+const dates = (start?: string, end?: string) => (start ? `${start} – ${end ?? 'Present'}` : '');
+---
+
+<section id="experience" class="section section-alt" aria-labelledby="experience-title">
+  <div class="container">
+    <div class="head">
+      <div>
+        <p class="eyebrow">Experience</p>
+        <h2 id="experience-title" class="section-title">Where I've worked</h2>
+      </div>
+      <a class="btn btn-secondary" href={site.resume} target="_blank" rel="noopener">
+        Full resume (PDF)<span class="visually-hidden">, opens in a new tab</span>
+      </a>
+    </div>
+
+    <ol class="timeline">
+      {
+        software.map(({ entry, Content }) => (
+          <li class="item">
+            <div class="meta">
+              <span class="dates">{dates(entry.data.start, entry.data.end)}</span>
+              {entry.data.location && <span class="loc">{entry.data.location}</span>}
+            </div>
+            <div class="body">
+              <h3>
+                {entry.data.role}
+                <span class="company">{entry.data.company}</span>
+              </h3>
+              <ul>
+                {entry.data.highlights.map((h) => (
+                  <li>{h}</li>
+                ))}
+              </ul>
+              <div class="note">
+                <Content />
+              </div>
+            </div>
+          </li>
+        ))
+      }
+    </ol>
+
+    {
+      earlier.length > 0 && (
+        <div class="earlier">
+          <h3>Before software</h3>
+          <ul>
+            {earlier.map((e) => (
+              <li>
+                <strong>{e.data.role}</strong>, {e.data.company}
+                {e.data.start && <span class="dates"> · {dates(e.data.start, e.data.end)}</span>}
+                <br />
+                <span class="muted">{e.data.highlights[0]}</span>
+              </li>
+            ))}
+            <li>
+              <strong>BA, Music Business</strong> (minor in Business Administration), Catawba College
+            </li>
+          </ul>
+        </div>
+      )
+    }
+  </div>
+</section>
+
+<style>
+  .head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: var(--space-4); margin-bottom: var(--space-6); }
+  .head .section-title { margin-bottom: 0; }
+  .timeline { list-style: none; padding: 0; margin: 0; display: grid; gap: var(--space-5); }
+  .item {
+    display: grid;
+    gap: var(--space-2) var(--space-6);
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-left: 4px solid var(--color-accent);
+    border-radius: var(--radius-md);
+    padding: var(--space-5) var(--space-5) var(--space-3);
+  }
+  @media (min-width: 48rem) {
+    .item { grid-template-columns: 9rem 1fr; padding: var(--space-6) var(--space-6) var(--space-4); }
+  }
+  .meta { display: flex; flex-direction: column; gap: var(--space-1); font-size: var(--text-sm); color: var(--color-text-muted); }
+  .dates { font-weight: 600; color: var(--color-text); font-variant-numeric: tabular-nums; }
+  h3 { font-size: var(--text-lg); margin-bottom: var(--space-3); }
+  .company { display: block; font-size: var(--text-sm); font-weight: 600; color: var(--color-accent); margin-top: var(--space-1); letter-spacing: 0; }
+  .body ul { margin: 0 0 var(--space-3); }
+  .body li { margin-bottom: var(--space-2); }
+  .note { font-size: var(--text-sm); color: var(--color-text-muted); }
+  .earlier { margin-top: var(--space-7); }
+  .earlier h3 { font-size: var(--text-base); color: var(--color-text-muted); text-transform: uppercase; letter-spacing: 0.08em; }
+  .earlier ul { list-style: none; padding: 0; margin: 0; display: grid; gap: var(--space-4); }
+  @media (min-width: 48rem) { .earlier ul { grid-template-columns: repeat(3, 1fr); gap: var(--space-5); } }
+  .earlier li { font-size: var(--text-sm); }
+  .earlier .dates { font-weight: 400; color: var(--color-text-muted); }
+  .muted { color: var(--color-text-muted); }
+</style>

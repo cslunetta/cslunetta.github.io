@@ -1,0 +1,66 @@
+---
+import { Image } from 'astro:assets';
+import headshot from '../assets/headshot.jpg';
+import { site } from '../data/site';
+---
+
+<section class="hero" aria-labelledby="hero-title">
+  <div class="container grid">
+    <div class="copy">
+      <p class="eyebrow">{site.location}</p>
+      <h1 id="hero-title">
+        <span class="name">{site.name}</span>
+        <span class="headline">{site.headline}</span>
+      </h1>
+      <p class="tagline">{site.tagline}</p>
+      <div class="cta">
+        <a class="btn btn-primary" href="/#work">See my work</a>
+        <a class="btn btn-secondary" href={site.resume} target="_blank" rel="noopener">
+          Resume (PDF)<span class="visually-hidden">, opens in a new tab</span>
+        </a>
+        <a class="btn btn-secondary" href="/#contact">Contact</a>
+      </div>
+    </div>
+    <div class="photo">
+      <Image
+        src={headshot}
+        alt={`Portrait of ${site.name}, smiling, in a blue plaid shirt`}
+        widths={[280, 420, 560, 840]}
+        sizes="(min-width: 48rem) 420px, 280px"
+        loading="eager"
+        fetchpriority="high"
+      />
+    </div>
+  </div>
+</section>
+
+<style>
+  .hero {
+    padding-block: var(--space-7) var(--space-8);
+    background:
+      radial-gradient(60rem 30rem at 85% 10%, var(--color-accent-soft), transparent 60%),
+      var(--color-bg);
+  }
+  .grid { display: grid; gap: var(--space-7); align-items: center; }
+  .photo { justify-self: center; order: -1; }
+  .photo :global(img) {
+    width: 280px;
+    aspect-ratio: 1;
+    object-fit: cover;
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-md);
+    border: 6px solid var(--color-surface);
+  }
+  h1 { margin-bottom: var(--space-5); }
+  .name { display: block; font-size: var(--text-3xl); font-weight: 750; letter-spacing: -0.035em; }
+  .headline { display: block; margin-top: var(--space-3); font-size: var(--text-xl); font-weight: 550; color: var(--color-accent); letter-spacing: -0.01em; }
+  .tagline { font-size: var(--text-lg); color: var(--color-text-muted); max-width: 36rem; }
+  .cta { display: flex; flex-wrap: wrap; gap: var(--space-3); margin-top: var(--space-6); }
+
+  @media (min-width: 48rem) {
+    .hero { padding-block: var(--space-9); }
+    .grid { grid-template-columns: 1.4fr 1fr; gap: var(--space-8); }
+    .photo { order: 0; justify-self: end; }
+    .photo :global(img) { width: 420px; max-width: 100%; }
+  }
+</style>

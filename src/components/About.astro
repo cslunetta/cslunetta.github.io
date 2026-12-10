@@ -1,0 +1,75 @@
+---
+import { site } from '../data/site';
+import { skillGroups } from '../data/skills';
+---
+
+<section id="about" class="section" aria-labelledby="about-title">
+  <div class="container grid">
+    <div>
+      <p class="eyebrow">About</p>
+      <h2 id="about-title" class="section-title">Engineer first, people-first lead</h2>
+      <!-- TODO(Chris): years of experience and current job status are as of May 2025. Update for today. -->
+      <p>
+        I'm a full stack software engineer with about four years of hands-on experience delivering
+        cloud-native solutions in healthcare, finance, hospitality and other complex industries. I work
+        mostly in C#, .NET, Blazor, Azure and SQL Server, with React when a project calls for it, and I
+        care about performance, maintainability and a clear user experience.
+      </p>
+      <p>
+        At Insight I also stepped into an informal team lead role: mentoring engineers across projects,
+        promoting work-life balance and acting as the link between our practice manager and the team.
+        It shaped how I collaborate, with empathy, clarity and purpose.
+      </p>
+      <p>
+        I'm looking for a team building meaningful products where I can keep growing and mentoring
+        others. I'm open to remote roles anywhere, and hybrid or in-person roles in Middle Tennessee.
+      </p>
+      <p class="links">
+        <a href={site.linkedin} rel="me">LinkedIn</a>
+        <span aria-hidden="true">·</span>
+        <a href={site.github} rel="me">GitHub</a>
+        <span aria-hidden="true">·</span>
+        <span>Professional Scrum Master I (PSM I)</span>
+      </p>
+    </div>
+
+    <div class="skills">
+      <h3 id="skills-title">Skills</h3>
+      <dl>
+        {
+          skillGroups.map((group) => (
+            <div class="group">
+              <dt>{group.name}</dt>
+              <dd>
+                <ul class="tag-list">
+                  {group.items.map((s) => (
+                    <li class="tag">{s}</li>
+                  ))}
+                </ul>
+              </dd>
+            </div>
+          ))
+        }
+      </dl>
+    </div>
+  </div>
+</section>
+
+<style>
+  .grid { display: grid; gap: var(--space-7); }
+  @media (min-width: 64rem) { .grid { grid-template-columns: 1.25fr 1fr; gap: var(--space-8); } }
+  p { max-width: 40rem; }
+  .links { display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-3); color: var(--color-text-muted); font-size: var(--text-sm); margin-top: var(--space-5); }
+  .skills {
+    align-self: start;
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+    padding: var(--space-6);
+    box-shadow: var(--shadow-sm);
+  }
+  h3 { font-size: var(--text-lg); }
+  dl { margin: 0; display: grid; gap: var(--space-5); }
+  dt { font-size: var(--text-sm); font-weight: 650; margin-bottom: var(--space-2); }
+  dd { margin: 0; }
+</style>

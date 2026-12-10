@@ -1,0 +1,92 @@
+/* Design tokens (#48): every color, size and spacing value the site uses.
+   Change a value here and it updates everywhere. */
+:root {
+  /* Color: light theme */
+  --color-bg: #fbfbf9;
+  --color-surface: #ffffff;
+  --color-surface-2: #f1f4f3;
+  --color-text: #15201f;
+  --color-text-muted: #4a5856;
+  --color-border: #dde4e2;
+  --color-accent: #0b6e66;          /* 6.1:1 on --color-bg */
+  --color-accent-strong: #08524c;
+  --color-accent-soft: #e2f1ef;
+  --color-on-accent: #ffffff;
+  --color-focus: #c2410c;
+
+  /* Type */
+  --font-sans: 'Inter Variable', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --font-mono: ui-monospace, 'Cascadia Code', 'SF Mono', Menlo, Consolas, monospace;
+  --text-xs: 0.8125rem;
+  --text-sm: 0.9375rem;
+  --text-base: 1.0625rem;
+  --text-lg: 1.25rem;
+  --text-xl: clamp(1.375rem, 1.2rem + 0.8vw, 1.625rem);
+  --text-2xl: clamp(1.75rem, 1.4rem + 1.6vw, 2.375rem);
+  --text-3xl: clamp(2.25rem, 1.6rem + 3vw, 3.75rem);
+  --leading-tight: 1.15;
+  --leading-normal: 1.65;
+
+  /* Space */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --space-7: 3rem;
+  --space-8: 4.5rem;
+  --space-9: 7rem;
+
+  /* Shape and layout */
+  --radius-sm: 6px;
+  --radius-md: 12px;
+  --radius-lg: 20px;
+  --radius-pill: 999px;
+  --shadow-sm: 0 1px 2px rgb(16 24 23 / 0.06), 0 1px 3px rgb(16 24 23 / 0.08);
+  --shadow-md: 0 6px 24px -8px rgb(16 24 23 / 0.18);
+  --max-width: 72rem;
+  --header-height: 4rem;
+
+  /* Breakpoints (for reference; CSS variables can't be used inside @media):
+     sm 40rem (640px), md 48rem (768px), lg 64rem (1024px) */
+
+  color-scheme: light;
+}
+
+/* Dark theme (#62): follows the system unless the visitor picks one. */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) {
+    --color-bg: #0d1413;
+    --color-surface: #141d1c;
+    --color-surface-2: #1b2625;
+    --color-text: #e8efed;
+    --color-text-muted: #a8b6b3;
+    --color-border: #2a3735;
+    --color-accent: #5fd3c4;
+    --color-accent-strong: #8ce3d8;
+    --color-accent-soft: #163330;
+    --color-on-accent: #062522;
+    --color-focus: #fdba74;
+    --shadow-sm: 0 1px 2px rgb(0 0 0 / 0.4);
+    --shadow-md: 0 8px 28px -10px rgb(0 0 0 / 0.6);
+    color-scheme: dark;
+  }
+}
+
+:root[data-theme='dark'] {
+  --color-bg: #0d1413;
+  --color-surface: #141d1c;
+  --color-surface-2: #1b2625;
+  --color-text: #e8efed;
+  --color-text-muted: #a8b6b3;
+  --color-border: #2a3735;
+  --color-accent: #5fd3c4;
+  --color-accent-strong: #8ce3d8;
+  --color-accent-soft: #163330;
+  --color-on-accent: #062522;
+  --color-focus: #fdba74;
+  --shadow-sm: 0 1px 2px rgb(0 0 0 / 0.4);
+  --shadow-md: 0 8px 28px -10px rgb(0 0 0 / 0.6);
+  color-scheme: dark;
+}
