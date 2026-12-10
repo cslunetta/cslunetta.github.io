@@ -1,11 +1,10 @@
 ---
 company: Insight
-role: Software Engineer (Consultant)
-# TODO(Chris): confirm dates, and whether to split out the earlier
-# "Associate Software Engineer" title with its own dates.
-start: "2021"
-end: "2025"
-order: 1
+role: Software Engineering Consultant
+start: Aug 2021
+end: May 2025
+location: Remote
+order: 3
 highlights:
   - Delivered cloud-native web applications for clients in hospitality, construction, healthcare education and finance, using C#, .NET, Blazor and Azure.
   - Built secure REST APIs with ASP.NET Core, Entity Framework Core and SQL Server, with xUnit and Moq tests around the business rules.
@@ -13,4 +12,4 @@ highlights:
   - Served as an informal team lead, mentoring engineers across projects and acting as the link between them and the practice manager.
 ---
 
-Promoted from Associate Software Engineer, where I built full-stack features in .NET and React and owned core components on client teams.
+Promoted to Software Engineering Consultant in Apr 2023. As an Associate Software Engineer (Aug 2021 to Mar 2023) I built full-stack features in .NET and React and owned core components on client teams.

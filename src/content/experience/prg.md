@@ -1,9 +1,10 @@
 ---
 company: Production Resource Group
 role: National Logistics Coordinator
-# TODO(Chris): add dates.
-order: 3
+start: Dec 2014
+end: Jun 2021
+order: 5
 kind: earlier
 highlights:
-  - Coordinated national logistics for live events, moving high-value production equipment across the U.S.
+  - Ran a national shipping hub with 10–15 employees as Shipping Manager, then National Logistics Coordinator, moving high-value live-event equipment across the U.S.
 ---

@@ -87,10 +87,10 @@ const dates = (start?: string, end?: string) => (start ? `${start} – ${end ?? 
     padding: var(--space-5) var(--space-5) var(--space-3);
   }
   @media (min-width: 48rem) {
-    .item { grid-template-columns: 9rem 1fr; padding: var(--space-6) var(--space-6) var(--space-4); }
+    .item { grid-template-columns: 10.5rem 1fr; padding: var(--space-6) var(--space-6) var(--space-4); }
   }
   .meta { display: flex; flex-direction: column; gap: var(--space-1); font-size: var(--text-sm); color: var(--color-text-muted); }
-  .dates { font-weight: 600; color: var(--color-text); font-variant-numeric: tabular-nums; }
+  .dates { font-weight: 600; color: var(--color-text); font-variant-numeric: tabular-nums; white-space: nowrap; }
   h3 { font-size: var(--text-lg); margin-bottom: var(--space-3); }
   .company { display: block; font-size: var(--text-sm); font-weight: 600; color: var(--color-accent); margin-top: var(--space-1); letter-spacing: 0; }
   .body ul { margin: 0 0 var(--space-3); }

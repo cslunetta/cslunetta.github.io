@@ -1,8 +1,9 @@
 ---
 company: Walmart
 role: Zone Merchandise Supervisor
-# TODO(Chris): add dates.
-order: 4
+start: Dec 2012
+end: Jan 2015
+order: 6
 kind: earlier
 highlights:
   - Led daily operations and inventory for entertainment departments, and trained associates.
