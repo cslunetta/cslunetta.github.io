@@ -23,7 +23,7 @@ import { nav, site } from '../data/site';
     <nav id="site-nav" class="nav" aria-label="Main">
       <ul>
         {nav.map((item) => <li><a href={item.href}>{item.label}</a></li>)}
-        <li><a class="btn btn-primary resume" href={site.resume} target="_blank" rel="noopener">Resume<span class="visually-hidden"> (PDF, opens in a new tab)</span></a></li>
+        <li><a class="btn btn-primary resume" href={site.resume} target="_blank" rel="noopener" data-umami-event="resume-download" data-umami-event-location="header">Resume<span class="visually-hidden"> (PDF, opens in a new tab)</span></a></li>
       </ul>
     </nav>
   </div>

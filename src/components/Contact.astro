@@ -14,8 +14,8 @@ const endpoint = site.formspreeId ? `https://formspree.io/f/${site.formspreeId}`
         you. I'm based in {site.location}.
       </p>
       <ul class="links">
-        <li><a href={site.linkedin} rel="me">LinkedIn</a><span class="value">in/christopher-lunetta</span></li>
-        <li><a href={site.github} rel="me">GitHub</a><span class="value">cslunetta</span></li>
+        <li><a href={site.linkedin} rel="me" data-umami-event="linkedin" data-umami-event-location="contact">LinkedIn</a><span class="value">in/christopher-lunetta</span></li>
+        <li><a href={site.github} rel="me" data-umami-event="github" data-umami-event-location="contact">GitHub</a><span class="value">cslunetta</span></li>
       </ul>
     </div>
 
@@ -77,6 +77,8 @@ const endpoint = site.formspreeId ? `https://formspree.io/f/${site.formspreeId}`
       });
       if (res.ok) {
         form.reset();
+        // Umami custom event (no-op when analytics is off or blocked).
+        (window as unknown as { umami?: { track: (name: string) => void } }).umami?.track('contact-form-sent');
         show("Thanks! Your message was sent. I'll get back to you soon.", 'ok');
       } else {
         const data = await res.json().catch(() => null);
