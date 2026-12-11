@@ -1,6 +1,7 @@
 ---
 import { getCollection, render } from 'astro:content';
 import { site } from '../data/site';
+import Journey from './Journey.astro';
 
 const all = (await getCollection('experience')).sort((a, b) => a.data.order - b.data.order);
 const software = await Promise.all(
@@ -22,6 +23,8 @@ const dates = (start?: string, end?: string) => (start ? `${start} – ${end ?? 
         Full resume (PDF)<span class="visually-hidden">, opens in a new tab</span>
       </a>
     </div>
+
+    <Journey />
 
     <ol class="timeline">
       {

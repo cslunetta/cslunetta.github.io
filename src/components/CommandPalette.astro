@@ -1,0 +1,163 @@
+---
+// Quick navigation: press Ctrl+K (Cmd+K on Mac) or use the header button.
+// A native <dialog> handles focus trapping and Escape; this script only filters
+// the list and handles arrow keys (the ARIA combobox + listbox pattern).
+import { getCollection } from 'astro:content';
+import { site } from '../data/site';
+
+const studies = (await getCollection('caseStudies', ({ data }) => import.meta.env.DEV || !data.draft)).sort(
+  (a, b) => a.data.order - b.data.order,
+);
+
+type Cmd = { label: string; group: string; href?: string; action?: string; external?: boolean; keywords?: string };
+const commands: Cmd[] = [
+  { group: 'Go to', label: 'Home', href: '/' },
+  { group: 'Go to', label: 'About', href: '/#about', keywords: 'story skills' },
+  { group: 'Go to', label: 'Experience', href: '/#experience', keywords: 'jobs timeline career' },
+  { group: 'Go to', label: 'Work', href: '/#work', keywords: 'case studies projects' },
+  { group: 'Go to', label: 'Contact', href: '/#contact', keywords: 'message form email' },
+  ...studies.map((s) => ({ group: 'Case studies', label: s.data.title, href: `/work/${s.id}/`, keywords: s.data.stack.join(' ') })),
+  { group: 'Actions', label: 'Open resume (PDF)', href: site.resume, external: true, keywords: 'cv download' },
+  { group: 'Actions', label: 'Switch light / dark theme', action: 'theme', keywords: 'dark mode' },
+  { group: 'Elsewhere', label: 'LinkedIn', href: site.linkedin, external: true },
+  { group: 'Elsewhere', label: 'GitHub', href: site.github, external: true },
+];
+---
+
+<dialog class="palette" aria-label="Quick navigation" data-palette>
+  <div class="box">
+    <div class="search">
+      <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="m16 16 4.5 4.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      <input
+        type="text"
+        role="combobox"
+        aria-expanded="true"
+        aria-controls="palette-list"
+        aria-autocomplete="list"
+        aria-label="Type to search pages and actions"
+        placeholder="Jump to…"
+        autocomplete="off"
+        spellcheck="false"
+      />
+      <kbd>Esc</kbd>
+    </div>
+    <ul id="palette-list" role="listbox" aria-label="Results">
+      {
+        commands.map((c, i) => (
+          <li
+            id={`cmd-${i}`}
+            role="option"
+            aria-selected="false"
+            data-href={c.href}
+            data-action={c.action}
+            data-external={c.external ? 'true' : undefined}
+            data-search={`${c.label} ${c.group} ${c.keywords ?? ''}`.toLowerCase()}
+          >
+            <span class="label">{c.label}</span>
+            <span class="group">{c.group}</span>
+          </li>
+        ))
+      }
+    </ul>
+    <p class="empty" hidden>No matches.</p>
+  </div>
+</dialog>
+
+<script>
+  const dialog = document.querySelector<HTMLDialogElement>('[data-palette]');
+  const input = dialog?.querySelector<HTMLInputElement>('input');
+  const items = [...(dialog?.querySelectorAll<HTMLLIElement>('[role="option"]') ?? [])];
+  const empty = dialog?.querySelector<HTMLParagraphElement>('.empty');
+  let active = 0;
+
+  const visible = () => items.filter((li) => !li.hidden);
+  const setActive = (i: number) => {
+    const list = visible();
+    if (!list.length) {
+      for (const li of items) li.setAttribute('aria-selected', 'false');
+      input?.removeAttribute('aria-activedescendant');
+      return;
+    }
+    active = (i + list.length) % list.length;
+    for (const li of items) li.setAttribute('aria-selected', 'false');
+    list[active]!.setAttribute('aria-selected', 'true');
+    input?.setAttribute('aria-activedescendant', list[active]!.id);
+    list[active]!.scrollIntoView({ block: 'nearest' });
+  };
+  const filter = () => {
+    const q = (input?.value ?? '').trim().toLowerCase();
+    for (const li of items) li.hidden = !!q && !q.split(/\s+/).every((w) => li.dataset.search!.includes(w));
+    if (empty) empty.hidden = visible().length > 0;
+    setActive(0);
+  };
+  const run = (li: HTMLLIElement) => {
+    dialog?.close();
+    if (li.dataset.action === 'theme') {
+      document.querySelector<HTMLButtonElement>('.theme-toggle')?.click();
+    } else if (li.dataset.href) {
+      if (li.dataset.external) window.open(li.dataset.href, '_blank', 'noopener');
+      else location.href = li.dataset.href;
+    }
+  };
+  const open = () => {
+    if (!dialog || dialog.open) return;
+    if (input) input.value = '';
+    filter();
+    dialog.showModal();
+    input?.focus();
+  };
+
+  document.addEventListener('keydown', (e) => {
+    if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
+      e.preventDefault();
+      dialog?.open ? dialog.close() : open();
+    }
+  });
+  document.querySelectorAll('[data-open-palette]').forEach((b) => b.addEventListener('click', open));
+  input?.addEventListener('input', filter);
+  input?.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowDown') { e.preventDefault(); setActive(active + 1); }
+    else if (e.key === 'ArrowUp') { e.preventDefault(); setActive(active - 1); }
+    else if (e.key === 'Enter') { e.preventDefault(); const li = visible()[active]; if (li) run(li); }
+  });
+  for (const li of items) {
+    li.addEventListener('click', () => run(li));
+    li.addEventListener('mousemove', () => setActive(visible().indexOf(li)));
+  }
+  // Click on the backdrop closes the dialog.
+  dialog?.addEventListener('click', (e) => { if (e.target === dialog) dialog.close(); });
+</script>
+
+<style>
+  .palette {
+    width: min(36rem, calc(100vw - 2rem));
+    max-height: min(28rem, calc(100vh - 6rem));
+    margin: 12vh auto auto;
+    padding: 0;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+    background: var(--color-surface);
+    color: var(--color-text);
+    box-shadow: 0 24px 60px -12px rgb(0 0 0 / 0.35);
+    overflow: hidden;
+  }
+  .palette::backdrop { background: rgb(10 20 19 / 0.45); backdrop-filter: blur(2px); }
+  .box { display: flex; flex-direction: column; max-height: inherit; }
+  .search { display: flex; align-items: center; gap: var(--space-3); padding: var(--space-3) var(--space-4); border-bottom: 1px solid var(--color-border); color: var(--color-text-muted); }
+  input { flex: 1; font: inherit; font-size: 1rem; border: 0; background: transparent; color: var(--color-text); padding: var(--space-2) 0; min-height: 40px; }
+  input:focus { outline: none; }
+  .search:focus-within { box-shadow: inset 0 -2px 0 var(--color-accent); }
+  kbd { font-family: var(--font-mono); font-size: var(--text-xs); border: 1px solid var(--color-border); border-radius: 4px; padding: 0.1rem 0.4rem; }
+  ul { list-style: none; margin: 0; padding: var(--space-2); overflow-y: auto; }
+  li { display: flex; justify-content: space-between; gap: var(--space-4); align-items: center; padding: var(--space-3) var(--space-3); border-radius: var(--radius-sm); cursor: pointer; font-size: var(--text-sm); min-height: 44px; }
+  li[hidden] { display: none; }
+  li[aria-selected='true'] { background: var(--color-accent-soft); }
+  li[aria-selected='true'] .label { color: var(--color-text); font-weight: 600; }
+  .group { font-size: var(--text-xs); color: var(--color-text-muted); white-space: nowrap; }
+  .empty { padding: var(--space-5); margin: 0; color: var(--color-text-muted); font-size: var(--text-sm); }
+  @media (prefers-reduced-motion: no-preference) {
+    .palette[open] { animation: pop 0.15s ease-out; }
+    @keyframes pop { from { opacity: 0; transform: translateY(-6px) scale(0.98); } }
+  }
+  @media print { .palette { display: none; } }
+</style>
