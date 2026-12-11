@@ -68,6 +68,17 @@ const ogImageUrl = new URL(ogImage, Astro.site);
       <slot />
     </main>
     <Footer />
+    {
+      // Privacy-friendly analytics: no cookies, no personal data. Only on the published site.
+      import.meta.env.PROD && site.goatcounterCode && (
+        <script
+          is:inline
+          async
+          data-goatcounter={`https://${site.goatcounterCode}.goatcounter.com/count`}
+          src="https://gc.zgo.at/count.js"
+        ></script>
+      )
+    }
   </body>
 </html>
 

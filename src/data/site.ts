@@ -9,7 +9,14 @@ export const site = {
   description:
     'Christopher Lunetta is a full stack software engineer in Nashville building cloud-native applications with C#, .NET, Blazor, Azure and React.',
   location: 'Nashville, Tennessee',
-  email: 'cslunetta@outlook.com',
+  // Contact form (Formspree). Paste the ID from your form's endpoint,
+  // e.g. https://formspree.io/f/xyzabcd -> 'xyzabcd'.
+  // TODO(Chris): create the form at formspree.io and paste its ID here.
+  formspreeId: '',
+  // Analytics (GoatCounter). Your site code, e.g. 'cslunetta' for
+  // https://cslunetta.goatcounter.com. Leave empty to turn analytics off.
+  // TODO(Chris): sign up at goatcounter.com and paste your code here.
+  goatcounterCode: '',
   github: 'https://github.com/cslunetta',
   linkedin: 'https://www.linkedin.com/in/christopher-lunetta/',
   resume: '/christopher-lunetta-resume.pdf',

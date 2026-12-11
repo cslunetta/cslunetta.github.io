@@ -8,6 +8,7 @@
   --color-text: #15201f;
   --color-text-muted: #4a5856;
   --color-border: #dde4e2;
+  --color-input-border: #7a8886;   /* 3:1+ against surfaces, for form fields */
   --color-accent: #0b6e66;          /* 6.1:1 on --color-bg */
   --color-accent-strong: #08524c;
   --color-accent-soft: #e2f1ef;
@@ -63,6 +64,7 @@
     --color-text: #e8efed;
     --color-text-muted: #a8b6b3;
     --color-border: #2a3735;
+    --color-input-border: #6b7d7a;
     --color-accent: #5fd3c4;
     --color-accent-strong: #8ce3d8;
     --color-accent-soft: #163330;
@@ -81,6 +83,7 @@
   --color-text: #e8efed;
   --color-text-muted: #a8b6b3;
   --color-border: #2a3735;
+  --color-input-border: #6b7d7a;
   --color-accent: #5fd3c4;
   --color-accent-strong: #8ce3d8;
   --color-accent-soft: #163330;
