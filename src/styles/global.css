@@ -115,3 +115,26 @@ ul { padding-left: 1.25rem; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
 }
+
+/* Page transitions: a short cross-fade between pages, done by the browser
+   (CSS-only view transitions, no JavaScript). Browsers without support just
+   navigate normally. Turned off for people who prefer reduced motion. */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition { navigation: auto; }
+  ::view-transition-old(root),
+  ::view-transition-new(root) { animation-duration: 0.2s; }
+}
+
+/* Print: a clean, ink-friendly page (e.g. a recruiter printing the site). */
+@media print {
+  :root { --color-bg: #fff; --color-surface: #fff; --color-surface-2: #fff; --color-text: #000; --color-text-muted: #333; --color-accent: #000; --color-border: #bbb; }
+  body { font-size: 11pt; }
+  .site-header, .skip-link, .theme-toggle, .menu-toggle, .btn, form, .cta, .next, .back, .site-footer .links { display: none !important; }
+  .section, .hero { padding-block: 1.25rem !important; background: none !important; }
+  .card, .item, .skills, .facts { box-shadow: none !important; break-inside: avoid; transform: none !important; }
+  h1, h2, h3 { break-after: avoid; }
+  a { color: #000; text-decoration: none; }
+  main a[href^='http']::after { content: ' (' attr(href) ')'; font-size: 0.85em; color: #333; }
+  .stretched::after { content: none !important; }
+  img { max-width: 2in !important; }
+}
