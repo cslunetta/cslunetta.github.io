@@ -1,0 +1,16 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout title="Page not found">
+  <section class="container nf">
+    <p class="eyebrow">404</p>
+    <h1>That page doesn't exist</h1>
+    <p>It may have moved when the site was rebuilt.</p>
+    <a class="btn btn-primary" href="/">Back to the home page</a>
+  </section>
+</BaseLayout>
+
+<style>
+  .nf { padding-block: var(--space-9); text-align: center; }
+</style>

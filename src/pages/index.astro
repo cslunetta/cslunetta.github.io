@@ -1,0 +1,17 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Hero from '../components/Hero.astro';
+import About from '../components/About.astro';
+import Experience from '../components/Experience.astro';
+import Work from '../components/Work.astro';
+import Contact from '../components/Contact.astro';
+import { person } from '../data/structuredData';
+---
+
+<BaseLayout jsonLd={{ '@context': 'https://schema.org', ...person(Astro.site) }}>
+  <Hero />
+  <About />
+  <Experience />
+  <Work />
+  <Contact />
+</BaseLayout>

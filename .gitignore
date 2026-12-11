@@ -8,6 +8,11 @@
 # SQLite local DB
 *.sqlite
 
-# Node / package artifacts (if applicable later)
+# Node / Astro build output
 node_modules/
 dist/
+.astro/
+
+# OS / editor
+.DS_Store
+.env

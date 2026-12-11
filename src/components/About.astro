@@ -1,0 +1,71 @@
+---
+import { site } from '../data/site';
+import { skillGroups } from '../data/skills';
+---
+
+<section id="about" class="section" aria-labelledby="about-title">
+  <div class="container grid">
+    <div>
+      <p class="eyebrow">About</p>
+      <h2 id="about-title" class="section-title">From shipping docks to shipping code</h2>
+      <p>
+        I came to software by a less common route. I studied music business, then spent years in retail
+        and live-event logistics, eventually running a national shipping hub for a production company.
+        In 2020 I went through Nashville Software School and haven't looked back.
+      </p>
+      <p>
+        Since then I've spent four years consulting at Insight, building .NET, Blazor and Azure apps for
+        clients in healthcare, finance, construction and hospitality. Today I'm a full-stack developer at
+        Metro Nashville Public Schools. Managing people and logistics taught me to stay calm under
+        pressure and look out for the team, which is why I ended up as an informal team lead and mentor
+        along the way.
+      </p>
+      <p class="links">
+        <a href={site.linkedin} rel="me" data-umami-event="linkedin" data-umami-event-location="about">LinkedIn</a>
+        <span aria-hidden="true">·</span>
+        <a href={site.github} rel="me" data-umami-event="github" data-umami-event-location="about">GitHub</a>
+        <span aria-hidden="true">·</span>
+        <span>Professional Scrum Master I (PSM I)</span>
+      </p>
+    </div>
+
+    <div class="skills">
+      <h3 id="skills-title">Skills</h3>
+      <dl>
+        {
+          skillGroups.map((group) => (
+            <div class="group">
+              <dt>{group.name}</dt>
+              <dd>
+                <ul class="tag-list">
+                  {group.items.map((s) => (
+                    <li class="tag">{s}</li>
+                  ))}
+                </ul>
+              </dd>
+            </div>
+          ))
+        }
+      </dl>
+    </div>
+  </div>
+</section>
+
+<style>
+  .grid { display: grid; gap: var(--space-7); }
+  @media (min-width: 64rem) { .grid { grid-template-columns: 1.25fr 1fr; gap: var(--space-8); } }
+  p { max-width: 40rem; }
+  .links { display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-3); color: var(--color-text-muted); font-size: var(--text-sm); margin-top: var(--space-5); }
+  .skills {
+    align-self: start;
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+    padding: var(--space-6);
+    box-shadow: var(--shadow-sm);
+  }
+  h3 { font-size: var(--text-lg); }
+  dl { margin: 0; display: grid; gap: var(--space-5); }
+  dt { font-size: var(--text-sm); font-weight: 650; margin-bottom: var(--space-2); }
+  dd { margin: 0; }
+</style>

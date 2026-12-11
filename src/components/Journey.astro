@@ -1,0 +1,153 @@
+---
+// Interactive career timeline: two lanes (before software / software) on a
+// shared year axis. Each stop is a button; choosing one shows its story below.
+// On narrow screens the stops become a simple list of buttons.
+import { stops, journeyStart, journeyEnd } from '../data/journey';
+
+const span = journeyEnd - journeyStart;
+const pos = (s: (typeof stops)[number]) =>
+  `--s:${(((s.start - journeyStart) / span) * 100).toFixed(2)}%;--w:${(((s.end - s.start) / span) * 100).toFixed(2)}%`;
+const ticks = [2012, 2016, 2020, 2024];
+const current = stops[stops.length - 1]!;
+---
+
+<div class="journey" data-journey>
+  <h3 class="title">The path so far</h3>
+  <p class="hint">Choose a stop to see what I did there.</p>
+
+  <div class="track" role="group" aria-label="Career timeline, 2006 to today">
+    {
+      (['before', 'software'] as const).map((lane) => (
+        <div class={`lane lane-${lane}`}>
+          <span class="lane-name">{lane === 'before' ? 'Before software' : 'Software'}</span>
+          <div class="lane-bar">
+            {stops
+              .filter((s) => s.lane === lane)
+              .map((s) => (
+                <button
+                  type="button"
+                  class="stop"
+                  style={pos(s)}
+                  data-id={s.id}
+                  aria-pressed={s.id === current.id ? 'true' : 'false'}
+                  aria-controls="journey-detail"
+                >
+                  <span class="stop-label">{s.label}</span>
+                  {s.short && <span class="stop-short" aria-hidden="true">{s.short}</span>}
+                  <span class="visually-hidden">: {s.org}, {s.dates}</span>
+                </button>
+              ))}
+          </div>
+        </div>
+      ))
+    }
+    <div class="axis" aria-hidden="true">
+      {ticks.map((t) => <span style={`--s:${(((t - journeyStart) / span) * 100).toFixed(2)}%`}>{t}</span>)}
+    </div>
+  </div>
+
+  <div id="journey-detail" class="detail" aria-live="polite">
+    {
+      stops.map((s) => (
+        <div class="panel" data-panel={s.id} hidden={s.id !== current.id}>
+          <p class="panel-dates">{s.dates}</p>
+          <p class="panel-org">{s.org}</p>
+          <p class="panel-story">{s.story}</p>
+        </div>
+      ))
+    }
+  </div>
+</div>
+
+<script>
+  for (const root of document.querySelectorAll<HTMLElement>('[data-journey]')) {
+    const buttons = [...root.querySelectorAll<HTMLButtonElement>('.stop')];
+    // Chronological order for arrow keys (the two lanes interleave in time).
+    const ordered = [...buttons];
+    const select = (btn: HTMLButtonElement) => {
+      for (const b of buttons) b.setAttribute('aria-pressed', String(b === btn));
+      for (const p of root.querySelectorAll<HTMLElement>('[data-panel]')) p.hidden = p.dataset.panel !== btn.dataset.id;
+    };
+    for (const btn of buttons) {
+      btn.addEventListener('click', () => select(btn));
+      btn.addEventListener('keydown', (e) => {
+        const i = ordered.indexOf(btn);
+        const next = e.key === 'ArrowRight' ? ordered[i + 1] : e.key === 'ArrowLeft' ? ordered[i - 1] : undefined;
+        if (next) {
+          e.preventDefault();
+          next.focus();
+          select(next);
+        }
+      });
+    }
+  }
+</script>
+
+<style>
+  .journey {
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+    padding: var(--space-6);
+    margin-bottom: var(--space-7);
+    box-shadow: var(--shadow-sm);
+  }
+  .title { font-size: var(--text-lg); margin-bottom: var(--space-1); }
+  .hint { font-size: var(--text-sm); color: var(--color-text-muted); margin-bottom: var(--space-5); }
+
+  .lane { display: grid; gap: var(--space-2); margin-bottom: var(--space-3); }
+  .lane-name { font-size: var(--text-xs); font-weight: 650; text-transform: uppercase; letter-spacing: 0.08em; color: var(--color-text-muted); }
+  .lane-bar { display: flex; flex-wrap: wrap; gap: var(--space-2); }
+
+  .stop {
+    font: inherit;
+    font-size: var(--text-sm);
+    font-weight: 600;
+    min-height: 44px;
+    padding: var(--space-2) var(--space-4);
+    border-radius: var(--radius-sm);
+    border: 1.5px solid var(--color-input-border);
+    background: var(--color-surface-2);
+    color: var(--color-text);
+    cursor: pointer;
+  }
+  .lane-software .stop { border-color: var(--color-accent); background: var(--color-accent-soft); }
+  .stop:hover { border-color: var(--color-accent-strong); }
+  .stop[aria-pressed='true'] { background: var(--color-accent); border-color: var(--color-accent); color: var(--color-on-accent); }
+  .axis { display: none; }
+  .stop-short { display: none; }
+
+  /* Desktop: lay stops out to scale on a shared year axis. */
+  @media (min-width: 48rem) {
+    .lane { grid-template-columns: 8rem 1fr; align-items: center; }
+    .lane-bar { position: relative; height: 48px; display: block; background: var(--color-surface-2); border-radius: var(--radius-sm); }
+    .stop {
+      position: absolute;
+      top: 2px;
+      bottom: 2px;
+      left: var(--s);
+      width: var(--w);
+      min-width: 22px;
+      min-height: 0;
+      padding: 0 var(--space-2);
+      overflow: hidden;
+      white-space: nowrap;
+      text-overflow: ellipsis;
+    }
+    /* Narrow stops show a short label; the full one stays for screen readers. */
+    .stop:has(.stop-short) .stop-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+    .stop:has(.stop-short) .stop-short { display: inline; font-size: var(--text-xs); }
+    .stop:has(.stop-short) { padding: 0; text-overflow: clip; }
+    .stop[data-id='idr'] .stop-short { font-size: 0; }
+    .stop { padding: 0 var(--space-1); }
+    .axis { display: block; position: relative; height: 1.5rem; margin-left: calc(8rem + var(--space-2)); }
+    .axis span { position: absolute; left: var(--s); transform: translateX(-50%); font-size: var(--text-xs); color: var(--color-text-muted); font-variant-numeric: tabular-nums; }
+    .axis span:first-child { transform: none; }
+  }
+
+  .detail { margin-top: var(--space-5); padding-top: var(--space-5); border-top: 1px solid var(--color-border); min-height: 7rem; }
+  .panel p { margin: 0; }
+  .panel-dates { font-size: var(--text-xs); font-weight: 650; text-transform: uppercase; letter-spacing: 0.08em; color: var(--color-text-muted); }
+  .panel-org { font-size: var(--text-lg); font-weight: 650; margin: var(--space-1) 0 var(--space-2) !important; }
+  .panel-story { max-width: 48rem; color: var(--color-text-muted); }
+</style>
