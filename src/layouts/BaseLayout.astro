@@ -70,13 +70,8 @@ const ogImageUrl = new URL(ogImage, Astro.site);
     <Footer />
     {
       // Privacy-friendly analytics: no cookies, no personal data. Only on the published site.
-      import.meta.env.PROD && site.goatcounterCode && (
-        <script
-          is:inline
-          async
-          data-goatcounter={`https://${site.goatcounterCode}.goatcounter.com/count`}
-          src="https://gc.zgo.at/count.js"
-        ></script>
+      import.meta.env.PROD && site.umamiWebsiteId && (
+        <script is:inline defer src="https://cloud.umami.is/script.js" data-website-id={site.umamiWebsiteId}></script>
       )
     }
   </body>

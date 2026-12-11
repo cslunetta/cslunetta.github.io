@@ -13,10 +13,10 @@ export const site = {
   // e.g. https://formspree.io/f/xyzabcd -> 'xyzabcd'.
   // TODO(Chris): create the form at formspree.io and paste its ID here.
   formspreeId: '',
-  // Analytics (GoatCounter). Your site code, e.g. 'cslunetta' for
-  // https://cslunetta.goatcounter.com. Leave empty to turn analytics off.
-  // TODO(Chris): sign up at goatcounter.com and paste your code here.
-  goatcounterCode: '',
+  // Analytics (Umami Cloud). The Website ID from Umami's tracking code
+  // (a GUID like 'a1b2c3d4-...'). Leave empty to turn analytics off.
+  // TODO(Chris): add the site at cloud.umami.is and paste its Website ID here.
+  umamiWebsiteId: '',
   github: 'https://github.com/cslunetta',
   linkedin: 'https://www.linkedin.com/in/christopher-lunetta/',
   resume: '/christopher-lunetta-resume.pdf',
